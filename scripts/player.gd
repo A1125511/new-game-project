@@ -31,6 +31,7 @@ var _facing := 1
 var _magic_cooldown := 0.0
 var _grow_pending := false
 var _stomp_grace := 0.0
+var _has_magic := false
 
 var _walk_sfx: AudioStreamPlayer
 
@@ -123,11 +124,17 @@ func can_take_enemy_contact_damage() -> bool:
 func _reset_to_small_size() -> void:
 	is_big = false
 	_grow_pending = false
+	_has_magic = false
 	sprite.scale = SMALL_SCALE
 	var rect := body_shape.shape as RectangleShape2D
 	rect.size = SMALL_BODY
 
+func unlock_magic() -> void:
+	_has_magic = true
+
 func _shoot_magic() -> void:
+	if not _has_magic:
+		return
 	if _magic_cooldown > 0.0:
 		return
 	_magic_cooldown = MAGIC_COOLDOWN

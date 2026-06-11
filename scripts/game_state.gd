@@ -4,7 +4,7 @@ extends Node
 ##
 ## 座標系：Y 向下。地面頂面 y=450（玩家腳底落點）。牆面位於 x ±1160 內側。
 ## platforms：{x:中心x, y:平台頂面y, w:寬度}
-## enemies／lizards／burrowers／mushrooms：Vector2 出生座標
+## enemies／lizards／burrowers／mushrooms／magic_pickups：Vector2 出生座標
 ## （enemies=栗寶寶、lizards=跳躍蜥蜴怪、burrowers=地洞爬行獸）
 
 const TOTAL_LEVELS := 3
@@ -25,6 +25,7 @@ var LEVELS := [
 		"lizards": [Vector2(760.0, 418.0)],
 		"burrowers": [Vector2(940.0, 416.0)],
 		"mushrooms": [Vector2(-590.0, 430.0), Vector2(560.0, 160.0)],
+		"magic_pickups": [Vector2(180.0, 420.0)],
 		"goal_x": 1080.0,
 	},
 	{
@@ -41,12 +42,13 @@ var LEVELS := [
 		"lizards": [Vector2(820.0, 418.0)],
 		"burrowers": [Vector2(420.0, 416.0)],
 		"mushrooms": [Vector2(-300.0, 150.0), Vector2(520.0, 50.0)],
+		"magic_pickups": [Vector2(180.0, 420.0)],
 		"goal_x": 1080.0,
 	},
 	{
 		"name": "第三關 · 魔王庭院",
 		"platforms": [
-			{"x": -700.0, "y": 345.0, "w": 150.0},
+			{"x": -700.0, "y": 315.0, "w": 150.0},
 			{"x": -470.0, "y": 255.0, "w": 130.0},
 			{"x": -220.0, "y": 165.0, "w": 125.0},
 			{"x": 45.0, "y": 255.0, "w": 130.0},
@@ -67,6 +69,7 @@ var LEVELS := [
 		"lizards": [Vector2(-455.0, 418.0), Vector2(860.0, 418.0)],
 		"burrowers": [Vector2(300.0, 416.0), Vector2(990.0, 416.0)],
 		"mushrooms": [Vector2(-220.0, 140.0)],
+		"magic_pickups": [Vector2(180.0, 420.0)],
 		"goal_x": 1080.0,
 	},
 ]

@@ -9,6 +9,7 @@ const EnemyScene := preload("res://scenes/enemy.tscn")
 const LizardScene := preload("res://scenes/lizard.tscn")
 const BurrowerScene := preload("res://scenes/burrower.tscn")
 const MushroomScene := preload("res://scenes/mushroom.tscn")
+const MagicPickupScene := preload("res://scenes/magic_pickup.tscn")
 const PLATFORM_TEX := preload("res://textures/obstacle_texture.png")
 const LEVEL_SELECT := "res://scenes/level_select.tscn"
 
@@ -81,6 +82,10 @@ func _build_level() -> void:
 		var mush := MushroomScene.instantiate()
 		mush.position = m
 		_content.add_child(mush)
+	for p in _level_data.get("magic_pickups", []):
+		var pickup := MagicPickupScene.instantiate()
+		pickup.position = p
+		_content.add_child(pickup)
 	_spawn_goal(_level_data.get("goal_x", 1080.0))
 
 
@@ -179,6 +184,16 @@ func _build_ui() -> void:
 	hud.add_theme_constant_override("shadow_offset_x", 2)
 	hud.add_theme_constant_override("shadow_offset_y", 2)
 	_ui.add_child(hud)
+
+	var help := Label.new()
+	help.text = "A/D 或方向鍵移動  W/Space 跳躍  拿到魔法後按 J 攻擊"
+	help.position = Vector2(24.0, 52.0)
+	help.add_theme_font_size_override("font_size", 18)
+	help.add_theme_color_override("font_color", Color(0.92, 0.96, 1.0))
+	help.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.65))
+	help.add_theme_constant_override("shadow_offset_x", 2)
+	help.add_theme_constant_override("shadow_offset_y", 2)
+	_ui.add_child(help)
 
 	_death_panel = _build_panel("你輸了", Color(1.0, 0.45, 0.45), [
 		{"text": "復活", "action": _revive},
